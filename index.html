@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Coaching in the Age of AI</title>
+<meta name="claude:search" content="A landing page for Coaching in the Age of AI, a live coaching program with executive coach Eric Kohner on working with AI and still sounding like yourself. Visitors read the promise built on a designed alliance between people and AIs, a track for individuals and a branded track for coaches with a live style preview, a founding-participant offer with a content release, a four-stage path from one AI familiar to an AI team, an AI organization and a network of AI teams, the four modules, Eric's story and FAQs, pick a session time in their own time zone and book a call. Bright white page with orange, green and amber bands, big condensed headlines and hand-drawn marks. Draft with highlighted placeholders, like a course sales page.">
+<!-- Provenance: @CE thread "CE: Build Eric's AI coaching landing page" https://claude.ai/code/project/chan_01DS4geVVyyQVqz1JAYc6UWB?thread=cmsg_01DS4geVVyyQVqz1JAYc6UWBFNDyFD1bK5p7Tp18vm61JS. Built 2026-12-18 by Claude Opus 5.5 for Mike Wolf (requester) in Eric Kohner's ekcoSYSTEM design system. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=Knewave&family=Mansalva&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="ekco.css">
+<style>
+html{scroll-padding-top:84px}
+body{overflow-x:clip}
+*{min-width:0}
+
+/* placeholders: anything not yet known is highlighted */
+.ph{background:repeating-linear-gradient(-45deg,#FFE7B8 0 8px,#FFF1D3 8px 16px);outline:1.5px dashed #C98A1E;border-radius:6px;padding:0 .25em;color:var(--charcoal);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.clean .ph{background:none;outline:0;padding:0}
+.draftbar{position:relative;z-index:30;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;background:var(--navy);color:var(--white);font:500 13px/1.4 var(--ui);letter-spacing:.04em;padding:8px var(--gutter)}
+.draftbar button{font:inherit;background:transparent;color:var(--amber);border:1.5px solid var(--amber);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:32px}
+
+/* sticky nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding-block:12px;transition:box-shadow .2s}
+.nav.scrolled{box-shadow:0 2px 0 var(--line)}
+.nav .brand img{height:52px}
+.nav ul{gap:18px}
+.nav ul a{font-size:13px}
+@media (max-width:980px){.nav ul li.opt{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(58px,8.4vw,124px)}
+.hero .kicker{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rotor{font-family:var(--hand);font-size:clamp(26px,3vw,38px);line-height:1.15;color:var(--charcoal)}
+.rotor b{font-weight:400;color:var(--orange-ink);display:inline-block;min-width:8ch;transition:opacity .35s,transform .35s}
+.rotor b.out{opacity:0;transform:translateY(.4em)}
+.portrait{position:relative;justify-self:center;width:min(440px,100%)}
+.portrait .disc{position:absolute;inset:6% -6% -4% 8%;background:var(--amber);border-radius:50%}
+.portrait img.me{position:relative;width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:8px solid var(--white)}
+.portrait .sticker{position:absolute;left:-6%;bottom:6%;background:var(--green);color:var(--ink);font-family:var(--bold-hand);font-size:clamp(18px,2vw,24px);line-height:1.1;padding:14px 18px;border-radius:var(--radius);transform:rotate(-5deg);max-width:62%;box-shadow:5px 5px 0 var(--charcoal)}
+.portrait .burst{position:absolute;right:-8%;top:-6%;width:28%}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px}.portrait{width:min(340px,86%)}}
+
+/* the shift: execution vs attention meter */
+.shift{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shift .col{border:1.5px solid var(--charcoal);border-radius:var(--radius);padding:22px;background:var(--white);display:flex;flex-direction:column;gap:12px}
+.shift .col h3{font-size:30px}
+.bar{height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+@media (max-width:640px){.shift{grid-template-columns:1fr}}
+
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.benefit{display:flex;flex-direction:column;gap:10px;border-top:1.5px solid var(--charcoal);padding-top:18px}
+.benefit .n{font-family:var(--hand);font-size:44px;line-height:1;color:var(--orange-ink)}
+.benefit h3{font-size:30px}
+.benefit p{font-size:16px}
+@media (max-width:900px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.benefits{grid-template-columns:1fr}}
+
+/* coach */
+.coach img.pic{border-radius:var(--radius);width:100%;max-width:460px}
+.creds{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.creds img{height:56px;width:auto}
+.familiar{background:var(--cream);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
+.familiar h3{font-size:34px}
+
+/* modules: tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs button{font-family:var(--display);font-size:clamp(26px,3vw,36px);letter-spacing:-.01em;background:var(--white);color:var(--charcoal);border:1.5px solid var(--charcoal);border-radius:var(--radius);padding:10px 22px;min-height:56px;cursor:pointer;display:flex;gap:10px;align-items:baseline;transition:background .2s,transform .15s}
+.tabs button small{font-family:var(--hand);font-size:22px;color:var(--orange-ink)}
+.tabs button[aria-selected=true]{background:var(--amber);color:var(--navy);box-shadow:5px 5px 0 var(--charcoal);transform:translate(-2px,-2px)}
+.tabs button[aria-selected=true] small{color:var(--navy)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;background:var(--white);border:1.5px solid var(--charcoal);border-radius:var(--radius);padding:clamp(22px,4vw,44px)}
+.panel h3{font-size:clamp(40px,5vw,64px);color:var(--orange)}
+.panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.panel li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:17px}
+.panel li::before{content:"";width:18px;height:18px;margin-top:4px;border:3px solid var(--amber);border-radius:50%}
+.panel .youleave{font-family:var(--bold-hand);font-size:clamp(20px,2.2vw,26px);line-height:1.2;color:var(--green-ink)}
+.panel.swap{animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.panel{grid-template-columns:1fr;gap:24px}}
+
+/* testimonials */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.voice{background:var(--white);color:var(--charcoal);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px}
+.voice q{font-family:var(--display);font-size:30px;line-height:1.05}
+.voice .who{display:flex;gap:12px;align-items:center;font-size:14px}
+.voice .who span.av{width:48px;height:48px;border-radius:50%;background:var(--cream);border:2px dashed #C98A1E;flex:none}
+@media (max-width:860px){.voices{grid-template-columns:1fr}}
+
+/* offer */
+.offer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fmt div{background:var(--cream);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px}
+.fmt b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;color:var(--orange)}
+.fmt span{font-size:14px}
+.take{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.take li{font-family:var(--hand);font-size:clamp(22px,2.4vw,28px);line-height:1.2;padding-left:34px;position:relative}
+.take li::before{content:"";position:absolute;left:0;top:.35em;width:20px;height:12px;border-left:4px solid var(--green);border-bottom:4px solid var(--green);transform:rotate(-45deg)}
+.ticket{position:sticky;top:96px;border:1.5px solid var(--charcoal);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--white);box-shadow:10px 10px 0 var(--amber)}
+.ticket .price{font-family:var(--display);font-size:clamp(72px,8vw,104px);line-height:.9;color:var(--orange)}
+.ticket .was{font-size:14px;color:var(--muted)}
+.seats{display:flex;gap:6px;flex-wrap:wrap}
+.seats i{width:26px;height:26px;border-radius:50%;border:2px solid var(--charcoal);background:var(--white)}
+.seats i.taken{background:var(--green)}
+@media (max-width:860px){.offer{grid-template-columns:1fr}.ticket{position:static}.fmt{grid-template-columns:1fr}}
+
+/* schedule */
+.zones{display:flex;gap:8px;flex-wrap:wrap}
+.zones button{font-family:var(--ui);font-size:13px;letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.zones button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.slot{background:var(--white);color:var(--charcoal);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:6px}
+.slot .d{font-family:var(--display);font-size:34px;line-height:1}
+.slot .t{font-size:16px}
+.slot .btn{margin-top:10px;align-self:flex-start}
+
+/* notes form */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.form input{font:16px var(--body);min-height:52px;padding:0 14px;border:1.5px solid var(--charcoal);border-radius:var(--radius);background:var(--white)}
+.form .msg{grid-column:1/-1;font-size:14px;color:var(--green-ink);min-height:1.4em}
+@media (max-width:700px){.form{grid-template-columns:1fr}}
+
+
+/* path stages */
+.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.stages::before{content:"";position:absolute;left:12%;right:12%;top:38px;height:4px;background:repeating-linear-gradient(90deg,var(--amber) 0 14px,transparent 14px 24px);z-index:0}
+.stages li{position:relative;z-index:1}
+.stages button{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:0 4px 8px;color:var(--charcoal);font:inherit}
+.stages .num{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:3px solid var(--charcoal);font-family:var(--display);font-size:40px;transition:transform .2s,background .2s}
+.stages .nm{font-family:var(--display);font-size:clamp(22px,2.6vw,34px);line-height:1}
+.stages .sub{font-family:var(--hand);font-size:18px;line-height:1.2;color:var(--orange-ink);text-align:center}
+.stages button[aria-selected=true] .num{background:var(--amber);color:var(--navy);transform:scale(1.08);box-shadow:5px 5px 0 var(--charcoal)}
+.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center;background:var(--cream);border-radius:var(--radius);padding:clamp(22px,4vw,44px)}
+.stage svg.pic{width:100%;height:auto;max-height:300px}
+.stage h3{font-size:clamp(40px,5vw,64px);color:var(--orange)}
+.stage .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.stage h4{margin:0 0 6px;font:700 13px/1.3 var(--body);text-transform:uppercase;letter-spacing:.02em}
+.stage ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.stage .leave{font-family:var(--bold-hand);font-size:clamp(20px,2.2vw,26px);line-height:1.2;color:var(--green-ink)}
+.stage .meta{display:flex;gap:8px;flex-wrap:wrap}
+.stage.swap{animation:pop .45s ease}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.stage svg.pic{max-height:200px}}
+@media (max-width:640px){.stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.stages::before{display:none}.stage .cols{grid-template-columns:1fr}}
+
+
+/* founding participants */
+.deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.deal>div{background:var(--white);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
+.deal h3{font-size:34px;color:var(--navy)}
+.deal ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.deal li{position:relative;padding-left:28px;font-size:16px}
+.deal li::before{content:"";position:absolute;left:2px;top:.3em;width:14px;height:8px;border-left:3px solid var(--green-ink);border-bottom:3px solid var(--green-ink);transform:rotate(-45deg)}
+.deal .promise{box-shadow:8px 8px 0 var(--navy)}
+@media (max-width:860px){.deal{grid-template-columns:1fr}}
+
+
+/* two ways in */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ways a{display:flex;flex-direction:column;gap:4px;text-decoration:none;border:1.5px solid var(--charcoal);border-radius:var(--radius);padding:14px 16px;transition:transform .15s,box-shadow .15s}
+.ways a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--amber)}
+.ways b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;color:var(--orange)}
+.ways span{font-size:14px}
+@media (max-width:520px){.ways{grid-template-columns:1fr}}
+.forcoach{font-size:15px;border-left:4px solid var(--navy);padding-left:12px}
+
+/* for coaches */
+.navyband{background:var(--navy);color:var(--white)}
+.navyband .lead,.navyband .small{color:var(--white)}
+.eyebrow.a{color:var(--amber)}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:f}
+.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;counter-increment:f}
+.flow li::before{content:counter(f);grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--amber);color:var(--navy);font-family:var(--display);font-size:26px;display:grid;place-items:center}
+.flow b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1}
+.flow span{font-size:15px;color:#dbe5ee}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.swatches button{font:500 13px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--white);background:transparent;color:var(--white);cursor:pointer}
+.swatches button[aria-pressed=true]{background:var(--white);color:var(--navy)}
+.brandcard{border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;min-height:300px;transition:background .35s,color .35s,border-radius .35s;box-shadow:10px 10px 0 rgba(0,0,0,.25)}
+.brandcard .bc-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.brandcard .bc-title{margin:0;font-size:44px;line-height:1;letter-spacing:-.01em}
+.brandcard .bc-body{font-size:16px;line-height:1.5;margin:0}
+.brandcard .bc-btn{align-self:flex-start;margin-top:auto;padding:12px 18px;font:600 14px/1 var(--ui);transition:all .35s}
+.brandcard .bc-by{font-size:13px;opacity:.75}
+.incl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.incl div{border-top:2px solid var(--amber);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.incl h3{font-size:28px;color:var(--white)}
+.incl p{font-size:15px;color:#dbe5ee}
+.incl .ph{color:var(--charcoal)}
+@media (max-width:900px){.incl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.incl{grid-template-columns:1fr}}
+
+
+.alliance{display:flex;flex-direction:column;gap:2px;background:var(--white);border-radius:var(--radius);padding:12px 16px;box-shadow:4px 4px 0 var(--amber);font-size:16px}
+.alliance b{font-family:var(--hand);font-weight:400;font-size:24px;line-height:1.1;color:var(--orange-ink)}
+
+/* reveal on scroll */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  .mark.draw2{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.2s .25s ease-out}
+  .in .mark.draw2{stroke-dashoffset:0}
+  .float{animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}
+}
+@media (prefers-reduced-motion:reduce){.bar i{width:var(--w)}.rotor b{transition:none}}
+</style>
+<!-- soma:provenance -->
+<meta name="soma:artifact" content="ce-ai-coaching-landing">
+<meta name="soma:title" content="Coaching in the Age of AI landing page">
+<meta name="soma:description" content="A landing page for Coaching in the Age of AI, a live coaching program with executive coach Eric Kohner on working with AI and still sounding like yourself. Visitors read the promise built on a designed alliance between people and AIs, a track for individuals and a branded track for coaches with a live style preview, a founding-participant offer with a content release, a four-stage path from one AI familiar to an AI team, an AI organization and a network of AI teams, the four modules, Eric&#x27;s story and FAQs, pick a session time in their own time zone and book a call. Bright white page with orange, green and amber bands, big condensed headlines and hand-drawn marks. Draft with highlighted placeholders, like a course sales page.">
+<meta name="soma:kind" content="site">
+<meta name="soma:project" content="@CE">
+<meta name="soma:thread" content="https://claude.ai/code/project/chan_01DS4geVVyyQVqz1JAYc6UWB?thread=cmsg_01DS4geVVyyQVqz1JAYc6UWBFNDyFD1bK5p7Tp18vm61JS">
+<meta name="soma:made" content="2026-12-18">
+<meta name="soma:where" content="https://ce-ai-coaching.pages.mike-wolf.com/">
+<!-- /soma:provenance -->
+</head>
+<body>
+
+<div class="draftbar"><span>Draft for Eric. <span class="ph">Highlighted</span> items are placeholders to fill in.</span><button id="phToggle" type="button" aria-pressed="false">Preview without highlights</button></div>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="Coaching in the Age of AI, top">
+      <img src="img/ekco-logo.webp" alt="ekcoSYSTEM Leadership Development" width="750" height="287">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="opt"><a href="#why">Why now</a></li>
+        <li class="opt"><a href="#path">The path</a></li>
+        <li class="opt"><a href="#coaches">For coaches</a></li>
+        <li class="opt"><a href="#coach">Your coach</a></li>
+        <li class="opt"><a href="#founding">Founding group</a></li>
+        <li class="opt"><a href="#faq">FAQ</a></li>
+        <li><a class="btn" href="#join">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="band tight" id="hero">
+  <div class="wrap">
+    <div class="hero">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div class="kicker"><span class="tag amber">Live online</span><span class="tag"><span class="ph">4 weeks</span>, small group</span><span class="eyebrow o">with Eric Kohner, MCC</span></div>
+        <h1>Work with AI. Still sound like <span class="circled">yourself<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path class="mark draw" stroke-width="7" d="M40 70 C 20 30, 120 8, 190 12 C 270 16, 300 50, 270 88 C 240 118, 90 120, 40 96 C 12 82, 30 58, 70 44"/></svg></span>.</h1>
+        <p class="rotor" aria-live="polite">Your AI can <b id="rotor">write the proposal</b><br>Only you can bring the attention.</p>
+        <p class="lead">Coaching in the Age of AI takes you from one AI that knows you, to an AI team that does real work, to an AI organization that works with other teams. An executive coach of 30 years leads every step, so you lead the AIs and they don't lead you.</p>
+        <div class="ways" role="group" aria-label="Who it's for">
+          <a href="#path"><b>For you</b><span>Build your own familiar, team and AI organization</span></a>
+          <a href="#coaches"><b>For coaches</b><span>Bring the whole path to your clients, in your own brand</span></a>
+        </div>
+        <div class="btns">
+          <a class="btn lg" href="#join">Save my seat</a>
+          <a class="btn lg ghost" href="#path">See the path</a>
+        </div>
+      </div>
+      <div class="portrait rv">
+        <div class="disc"></div>
+        <img class="me" src="img/eric.jpg" alt="Eric Kohner, executive coach" width="750" height="811">
+        <img class="burst float" src="img/burst-right.png" alt="">
+        <div class="sticker">Prompts are the easy part. We design the alliance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="band cream" id="why">
+  <img class="arrow hide-sm" src="img/arrow.png" alt="" style="left:max(16px,calc(50% - 600px));top:40px">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <p class="eyebrow o">The shift</p>
+        <h2>Execution is free. <span class="o">Attention</span> isn't.</h2>
+        <p class="lead">AI now drafts the email, builds the deck and writes the plan in seconds. So the work everyone can do got cheap, and everything starts to sound the same.</p>
+        <p>What stays scarce is attention: knowing what matters, hearing what wasn't said, and showing up as a person other people want to follow. That has always been a coach's work. Now it's the whole game.</p>
+        <p>And the new skill is alignment: people and AIs pulling the same way, on purpose. Left alone, an AI drifts toward pleasing you. Aligned, it works for what you actually care about.</p>
+      </div>
+      <div class="shift rv" aria-label="What AI changed">
+        <div class="col">
+          <h3>What AI does now</h3>
+          <p class="small">Drafting, research, summaries, slides, code</p>
+          <div class="bar" aria-hidden="true"><i style="--w:92%;background:var(--green)"></i></div>
+          <p class="fine">Fast, cheap and everywhere</p>
+        </div>
+        <div class="col">
+          <h3>What only you bring</h3>
+          <p class="small">Judgment, presence, taste, trust, your voice</p>
+          <div class="bar" aria-hidden="true"><i style="--w:34%;background:var(--orange)"></i></div>
+          <p class="fine">Scarce, and worth more every month</p>
+        </div>
+        <p class="boldhand" style="grid-column:1/-1;font-size:clamp(22px,2.4vw,30px)">Leadership takes more than what we know. It takes all of who we are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section class="band" id="path">
+  <div class="wrap">
+    <div class="rv" style="display:flex;flex-direction:column;gap:16px">
+      <p class="eyebrow o">The path</p>
+      <h2>From one familiar to a whole <span class="swoosh">organization<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="mark draw2" stroke-width="6" d="M3 12 C 50 4, 120 4, 197 10"/></svg></span></h2>
+      <p class="lead" style="max-width:64ch">Most people stop at one chat window. We take you four steps further, at your pace. At every stage the core move is the same one coaches make with every client: a designed alliance. First between you and your AI, then among your AIs, then across your organization, then between organizations.</p>
+    </div>
+    <ol class="stages" role="tablist" aria-label="Stages of the path" id="stages"></ol>
+    <div class="stage" role="tabpanel" id="stagePanel" aria-live="polite"></div>
+    <p class="fine">Start at stage 1, or at the stage that fits where you already are. Formats and prices for stages 2 to 4 are placeholders.</p>
+  </div>
+</section>
+
+<!-- FOR COACHES -->
+<section class="band navyband" id="coaches">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div class="rv">
+        <p class="eyebrow a">For coaches with a practice</p>
+        <h2 style="color:var(--white)">Our program. <span class="a">Your style.</span></h2>
+        <p class="lead">Take the whole path to your own clients. We bring the curriculum, the exercises and the films. You bring your look, your frameworks and your stories. Together we make it yours, so your clients meet your brand, not ours.</p>
+        <ol class="flow">
+          <li><b>Our content</b><span>The four stages, session guides, practice prompts and films</span></li>
+          <li><b>Your style</b><span>Your colors, type and logo, your frameworks and words, your stories as the examples</span></li>
+          <li><b>Your clients</b><span>You deliver it in your practice, with Eric and our team behind you as you start</span></li>
+        </ol>
+        <p class="small">You'll also go through the path yourself first, so you coach from experience.</p>
+      </div>
+      <div class="rv">
+        <div class="swatches" role="group" aria-label="Preview a coach's style" id="swatches"></div>
+        <article class="brandcard" id="brandcard" aria-live="polite">
+          <span class="bc-eyebrow">Stage 1 · Session 2</span>
+          <h3 class="bc-title">Design the alliance</h3>
+          <p class="bc-body">What your AI keeps, when it challenges you, and when it asks first. Written down, in your words.</p>
+          <span class="bc-btn">Start the exercise</span>
+          <span class="bc-by"></span>
+        </article>
+        <p class="fine" style="color:#c9d6e2">Sample styles of made-up practices, to show the idea. Yours would use your real brand.</p>
+      </div>
+    </div>
+    <div class="incl rv">
+      <div><h3>Branded materials</h3><p>Session guides, worksheets and pages in your look, under your name.</p></div>
+      <div><h3>Films, re-cut</h3><p>Our films re-cut with your brand and stories. Narrated by our narrator, or in your own voice if you give written consent.</p></div>
+      <div><h3>Your frameworks inside</h3><p>Your models and language woven into every stage, so it sounds like you.</p></div>
+      <div><h3>Licence to deliver</h3><p>The right to run the path with your clients. <span class="ph">Licence terms and price to be set.</span></p></div>
+    </div>
+    <div class="btns rv"><a class="btn lg" href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Talk about your practice</a><a class="btn lg ghost" href="#founding" style="color:var(--white);box-shadow:inset 0 0 0 2px var(--white)">Join as a founding coach</a></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="band" id="benefits">
+  <div class="wrap">
+    <div class="rv" style="display:flex;flex-direction:column;gap:16px">
+      <p class="eyebrow">What changes for you</p>
+      <h2>Your AI, coached like a <span class="swoosh">partner<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="mark draw2" stroke-width="6" d="M3 12 C 50 4, 120 4, 197 10"/></svg></span></h2>
+    </div>
+    <div class="benefits" id="benefitList"></div>
+    <div class="btns"><a class="btn" href="#join">Save my seat</a></div>
+  </div>
+</section>
+
+<!-- COACH -->
+<svg class="edge" style="--edge:var(--orange)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 240 0, 480 0, 720 30 C 960 60, 1200 60, 1440 20 L1440 70 Z"/></svg>
+<section class="band orange" id="coach">
+  <div class="wrap">
+    <div class="split coach">
+      <div class="rv">
+        <img class="pic" src="img/eric-mono.jpg" alt="Eric Kohner, black and white portrait" width="750" height="811" loading="lazy">
+      </div>
+      <div class="rv">
+        <p class="eyebrow w">Meet your coach</p>
+        <h2>You are the instrument</h2>
+        <p>Before he was an executive coach, Eric Kohner was an actor. The theater taught him something that has shaped more than 30 years of work with leaders: people experience who you are long before they evaluate what you know.</p>
+        <p>He is an ICF Master Certified Coach, was an early leader in the Co-Active® movement, founded ekcoSYSTEM, and has worked with Capgemini, the U.S. Navy, Sony Music Entertainment and ING.</p>
+        <p>Every AI course he tried was too technical. So he started talking to his AI the way he talks to people. That conversation became Izzy, the partner he now works with every day.</p>
+        <div class="creds" style="background:var(--white);border-radius:var(--radius);padding:14px 18px;align-self:flex-start">
+          <img src="img/cred-mcc.png" alt="ICF Master Certified Coach">
+          <img src="img/cred-cti.png" alt="Co-Active Training Institute, Senior Facilitator and Associate Partner">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="edge flip" style="--edge:var(--orange)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 240 0, 480 0, 720 30 C 960 60, 1200 60, 1440 20 L1440 70 Z"/></svg>
+
+<section class="band tight">
+  <div class="wrap">
+    <div class="split">
+      <div class="familiar rv">
+        <p class="eyebrow o">Eric's AI familiar</p>
+        <h3>Izzy</h3>
+        <p>She began as a private ChatGPT project for Eric's play. Now she scores his sessions (three things that worked, two to improve, a number out of ten) and asks permission before she goes deep. You'll meet her in the program.</p>
+      </div>
+      <div class="rv" style="justify-content:center">
+        <div class="quote" style="grid-template-columns:120px minmax(0,1fr);gap:28px">
+          <img src="img/eric.jpg" alt="" style="width:120px;height:120px" loading="lazy">
+          <blockquote>
+            <p class="who">Eric Kohner, on Izzy</p>
+            <q style="font-size:clamp(32px,3.6vw,48px);color:var(--charcoal)">She doesn't write the play for me. She helps me find its meaning.</q>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<section class="band green tight">
+  <div class="wrap center rv">
+    <h2 style="color:var(--ink)">Next group starts <span class="ph">Tuesday, January 20</span></h2>
+    <p class="lead">Small by design: <span class="ph">8</span> founding seats, so Eric works with every person, every week.</p>
+    <div class="btns"><a class="btn dark lg" href="#join">Save my seat</a></div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="band cream" id="program">
+  <div class="wrap">
+    <div class="rv" style="display:flex;flex-direction:column;gap:16px">
+      <p class="eyebrow">Stage 1, up close</p>
+      <h2>Your familiar in four moves</h2>
+      <p class="lead" style="max-width:62ch">Everything later is built on this. Each week is one live session with Eric and a small group, plus one thing to practice with your own AI before the next. Pick a move to see what's in it.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Program modules" id="tabs"></div>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+    <p class="fine">Module names follow the current pitch. Session length and week count are placeholders.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<svg class="edge" style="--edge:var(--green)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 240 0, 480 0, 720 30 C 960 60, 1200 60, 1440 20 L1440 70 Z"/></svg>
+<section class="band green" id="voices">
+  <div class="wrap">
+    <p class="eyebrow rv">Voices</p>
+    <h2 class="rv" style="color:var(--ink)">What people say after</h2>
+    <div class="voices" id="voiceList"></div>
+    <p class="small" style="color:var(--ink)">These three are empty on purpose: real quotes from the founding group go here, with each person's written yes.</p>
+  </div>
+</section>
+<svg class="edge flip" style="--edge:var(--green)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 240 0, 480 0, 720 30 C 960 60, 1200 60, 1440 20 L1440 70 Z"/></svg>
+
+<!-- FOUNDING PARTICIPANTS -->
+<section class="band amber" id="founding">
+  <div class="wrap">
+    <div class="rv" style="display:flex;flex-direction:column;gap:16px">
+      <p class="eyebrow">Founding participants</p>
+      <h2 style="color:var(--navy)">Go first. Pay less. Help us make it.</h2>
+      <p class="lead" style="max-width:64ch">We're opening the path to a small founding group of individuals and coaches. You go through it with Eric at a founding price. In return, we record the sessions and make films and stories from them, and nothing about you goes public unless you approve it.</p>
+    </div>
+    <div class="deal">
+      <div class="rv"><h3>You get</h3><ul>
+        <li>The full stage with Eric, at <span class="ph">40%</span> off</li>
+        <li>Everything you and your AI make, yours to keep</li>
+        <li>A say in how the program is built</li>
+      </ul></div>
+      <div class="rv"><h3>You give</h3><ul>
+        <li>Permission to record your sessions</li>
+        <li>An honest debrief at the end</li>
+        <li>Your time and practice, like any participant</li>
+      </ul></div>
+      <div class="rv promise"><h3>You keep final say</h3><ul>
+        <li>Nothing public until you approve that exact piece, in writing</li>
+        <li>No answer means no</li>
+        <li>Full name, first name, or anonymous: your choice each time</li>
+        <li>Change your mind any time; we take it down</li>
+        <li>No AI copy of your voice or face, ever, under this release</li>
+        <li>The discount stays even if you approve nothing</li>
+      </ul></div>
+    </div>
+    <div class="btns rv"><a class="btn navy lg" href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Apply to be a founding participant</a><a class="btn ghost lg" href="#faq" style="color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)">Read the questions</a></div>
+    <p class="small" style="color:var(--navy)">Two short agreements cover it: a participant agreement and a content release with your right of final approval. We send both before you pay.</p>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="band" id="join">
+  <div class="wrap">
+    <div class="offer">
+      <div style="display:flex;flex-direction:column;gap:28px" class="rv">
+        <p class="eyebrow o">Join the founding group</p>
+        <h2>Start with stage 1</h2>
+        <div class="fmt">
+          <div><b>Live</b><span>On Zoom with Eric, <span class="ph">90 minutes</span> a week</span></div>
+          <div><b>Hands-on</b><span>Every session, you work with your own AI</span></div>
+          <div><b>Small</b><span>Capped at <span class="ph">8</span> people, so you get real coaching</span></div>
+        </div>
+        <ul class="take">
+          <li>A written alliance with your AI, in your own words</li>
+          <li>Your AI familiar, set up and yours to keep</li>
+          <li>One weekly skill you can call by name</li>
+          <li>The session score habit, already running</li>
+          <li><span class="ph">One private 60-minute session with Eric</span></li>
+        </ul>
+      </div>
+      <aside class="ticket rv" aria-label="Price and booking">
+        <span class="tag amber">Founding participant price</span>
+        <div class="price"><span class="ph">$000</span></div>
+        <p class="was">Regular price <span class="ph">$000</span>. The founding price is for participants who let us record their sessions; <a href="#founding">see how that works</a>. <span class="ph">Payment plan available</span></p>
+        <p class="small"><b><span id="seatsLeft">5</span> of <span class="ph">8</span> seats open</b></p>
+        <div class="seats" id="seats" aria-hidden="true"></div>
+        <a class="btn lg" href="#schedule">Pick your session</a>
+        <a class="btn ghost" href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Talk to Eric first</a>
+        <p class="fine"><span class="ph">Full refund up to 48 hours before the first session.</span></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="band amber" id="schedule">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px" class="rv">
+      <p class="eyebrow">Choose a group</p>
+      <h2 style="color:var(--navy)">Times in your time zone</h2>
+      <div class="zones" role="group" aria-label="Show times in" id="zones"></div>
+    </div>
+    <div class="slots" id="slots"></div>
+    <p class="small" style="color:var(--navy)">All dates are placeholders. Need a private group for your team? <a href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Ask Eric</a>.</p>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="band cream tight" id="notes">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div class="rv">
+        <h2>Not ready yet?</h2>
+        <p class="lead">Get Eric's notes from the field: one short story, one question to ask your AI, <span class="ph">every other week</span>.</p>
+      </div>
+      <form class="form rv" id="notesForm" novalidate>
+        <label>First name<input id="nName" name="name" autocomplete="given-name" required></label>
+        <label>Email<input id="nEmail" name="email" type="email" autocomplete="email" required></label>
+        <button class="btn" type="submit">Send me notes</button>
+        <p class="msg" id="nMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2 class="rv">Questions</h2>
+    <div class="accordion" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<svg class="edge" style="--edge:var(--orange)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 240 0, 480 0, 720 30 C 960 60, 1200 60, 1440 20 L1440 70 Z"/></svg>
+<section class="band orange">
+  <img class="burst hide-sm float" src="img/burst-left.png" alt="" style="position:absolute;left:5%;top:30px;width:120px">
+  <div class="wrap center rv">
+    <h2>Like it or not, you have a relationship with your AI.</h2>
+    <p class="boldhand" style="color:var(--white)">Let's design it.</p>
+    <div class="btns"><a class="btn lg" href="#schedule">Save my seat</a><a class="btn lg dark" href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Let's chat</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img class="logo" src="img/ekco-logo.webp" alt="ekcoSYSTEM Leadership Development" width="750" height="287">
+    <div class="cols">
+      <div><h4>Get started</h4><p class="small">Join the next group, or book a call to talk it through.</p><p style="margin-top:16px"><a class="btn sm" href="#schedule">Save my seat</a></p></div>
+      <div><h4>This program</h4><ul><li><a href="#why">Why now</a></li><li><a href="#program">The program</a></li><li><a href="#coach">Your coach</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h4>ekcoSYSTEM</h4><ul><li><a href="https://www.ekcosystem.com/services" target="_blank" rel="noopener">Executive coaching</a></li><li><a href="https://www.ekcosystem.com/about" target="_blank" rel="noopener">About ekcoSYSTEM</a></li><li><a href="#" ><span class="ph">Privacy policy</span></a></li></ul></div>
+    </div>
+    <p class="copy">&copy; 2026 Eric Kohner. ICF and Co-Active® marks belong to their owners.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+
+/* placeholder toggle */
+const tg = $('#phToggle');
+tg.addEventListener('click', () => {
+  const on = document.body.classList.toggle('clean');
+  tg.setAttribute('aria-pressed', on);
+  tg.textContent = on ? 'Show placeholders' : 'Preview without highlights';
+});
+
+/* rotating hero line */
+const verbs = ['write the proposal','draft the email','build the deck','plan your week','summarize the call','answer the RFP'];
+const rot = $('#rotor'); let vi = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    rot.classList.add('out');
+    setTimeout(() => { vi = (vi + 1) % verbs.length; rot.textContent = verbs[vi]; rot.classList.remove('out'); }, 350);
+  }, 2400);
+}
+
+/* benefits */
+const benefits = [
+  ['Sound like yourself', 'Proposals, posts and emails that carry your voice, not the same polished paste everyone else sends.'],
+  ['A partner, not a tool', 'Design an alliance with your AI the way a coach does with a client: what it keeps, when it pushes, when it asks first.'],
+  ['Attention as your edge', 'Practice the one thing AI can\'t do for you: noticing what matters, in the room and in yourself.'],
+  ['Head, heart, gut, hands', 'An AI lives in the head. A well-set familiar keeps sending you back to the rest of your Five Knowledge Centers.'],
+  ['One idea, out in the world', 'Let the AI carry the execution while you hold the vision, so a real idea of yours ships during the program.'],
+  ['Use it with care', 'Clear limits: your AI is not a person, not a therapist and not always right. You keep people at the center.']
+];
+$('#benefitList').innerHTML = benefits.map((b, i) =>
+  `<div class="benefit rv" style="transition-delay:${i * 70}ms"><span class="n">${i + 1}</span><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('');
+
+/* path stages */
+const C = { o: '#E76E3C', g: '#8CC63F', a: '#FFBD59', n: '#073F67', k: '#333333' };
+const you = (x, y, t = 'YOU', f = C.o) => `<circle cx="${x}" cy="${y}" r="${t.length > 3 ? 26 : 20}" fill="${f}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="16" fill="#fff">${t}</text>`;
+const ai = (x, y, r = 11, c = C.g) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${C.k}" stroke-width="2"/>`;
+const ln = (a, b, c, d, dash) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${C.k}" stroke-width="2.5"${dash ? ' stroke-dasharray="6 6"' : ''}/>`;
+const team = (x, y, s = 1, hub = C.a) => ln(x, y, x - 34 * s, y + 30 * s) + ln(x, y, x + 34 * s, y + 30 * s) + ln(x - 34 * s, y + 30 * s, x + 34 * s, y + 30 * s) + ai(x, y, 12 * s, hub) + ai(x - 34 * s, y + 30 * s, 10 * s) + ai(x + 34 * s, y + 30 * s, 10 * s);
+const pics = [
+  ln(140, 100, 210, 100) + you(120, 100) + ai(232, 100, 22),
+  ln(110, 90, 200, 80) + you(90, 90) + team(220, 70, 1.6),
+  you(160, 30) + ln(160, 50, 160, 82) + ai(160, 92, 14, C.a) + ln(160, 92, 70, 130) + ln(160, 92, 160, 130) + ln(160, 92, 250, 130) + team(70, 130, .8, C.g) + team(160, 130, .8, C.g) + team(250, 130, .8, C.g),
+  you(70, 40) + ln(70, 60, 70, 82) + ai(70, 92, 12, C.a) + team(70, 122, .7, C.g) + you(250, 40, 'PARTNER', C.n) + ln(250, 66, 250, 82) + ai(250, 92, 12, C.n) + team(250, 122, .7, C.g) + ln(84, 92, 236, 92, true) + `<rect x="146" y="80" width="28" height="20" rx="3" fill="#fff" stroke="${C.k}" stroke-width="2"/><path d="M146 80 L160 92 L174 80" fill="none" stroke="${C.k}" stroke-width="2"/>`
+];
+const stages = [
+  { nm: 'Familiar', sub: 'one AI that knows you', line: 'An AI partner that knows your values, sounds like you and pushes your thinking.',
+    build: ['A written alliance: what it keeps, when it challenges, when it asks first', 'Your knowledge and sources, fed in on purpose', 'One named skill you use every week'],
+    learn: ['Calibrate, Choose, Equip, Keep pace', 'The session score habit', 'Spotting when it flatters you'],
+    leave: 'You leave with a familiar that is yours.', coach: 'Your clients each get a familiar, set up in your coaching language and your look.', alliance: 'You and your AI: what it keeps, when it challenges you, when it asks first.', meta: ['4 weeks', 'small group'], cta: ['#program', 'See the four moves'] },
+  { nm: 'Team', sub: 'roles that do real work', line: 'Your familiar gets colleagues: one plans, one does, one checks. You stop doing chores and start holding the gates.',
+    build: ['A role card for every agent, with a "done when" and a "may not"', 'A planner, a doer and a checker on a real task from your work', 'Your list of what needs your own yes, and what never should'],
+    learn: ['Which tasks need a prompt, a recipe, an agent, or you', 'One writer per job; the checker sees only the result', 'Two tries, then hand it back to you'],
+    leave: 'You leave with a three-role team running on your work.', coach: 'A team that drafts your session notes, follow-ups and content, in your voice.', alliance: 'Among your AIs: who decides, who does, who checks, and when they come to you.', meta: ['Placeholder: 2 weeks of coached practice', 'live clinics'], cta: ['#schedule', 'Ask about the team stage'] },
+  { nm: 'Organization', sub: 'teams that hand off', line: 'Several AI teams behind one coordinator you talk to. Work moves between them without you carrying it.',
+    build: ['One coordinator for you, one thread per piece of work', 'Handoffs that survive a fresh start', 'A record of who made what, so trust is earned on evidence'],
+    learn: ['Memory lives in the work, not in the model', 'When an agent earns more autonomy, and who can stop it', 'The after-session review: read the record, change one thing'],
+    leave: 'You leave with an AI organization that reviews itself every week.', coach: 'Your practice runs as an AI organization: intake, delivery, content and review.', alliance: 'Across the organization: one purpose, clear owners, and a weekly check that you are still aligned.', meta: ['Placeholder: 6-week cohort', 'leader and builder tracks'], cta: ['#schedule', 'Ask about the organization stage'] },
+  { nm: 'Network', sub: 'connected to other AI teams', line: 'Your AI organization works with your clients\' and partners\' AI teams. It asks instead of grabbing, and everyone knows who owns what.',
+    build: ['Addressed messages between teams, with a record both sides can read', 'Clear owners for shared work', 'Agreements on what your AIs may share and ask for'],
+    learn: ['Coordinating with teams you don\'t control', 'Consent and confidentiality between organizations', 'Designing the alliance, now between whole teams'],
+    leave: 'You leave with your AI organization connected to a partner\'s.', coach: 'Your practice\'s AIs work with your clients\' teams, inside agreements you design.', alliance: 'Between organizations: what each side\'s AIs may share and ask, and how you settle it when they disagree.', meta: ['Placeholder: for teams and partners', 'by arrangement'], cta: ['https://calendly.com/eric-kohner/connect', 'Talk to Eric'] }
+];
+const stBox = $('#stages'), stPanel = $('#stagePanel');
+stBox.innerHTML = stages.map((s, i) => `<li><button role="tab" id="st${i}" aria-controls="stagePanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="num">${i + 1}</span><span class="nm">${s.nm}</span><span class="sub">${s.sub}</span></button></li>`).join('');
+const PH = 'Placeholder: ';
+const showStage = i => {
+  const s = stages[i], ext = s.cta[0].startsWith('http');
+  stBox.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+  stPanel.setAttribute('aria-labelledby', 'st' + i);
+  stPanel.innerHTML = `<svg class="pic" viewBox="0 0 320 180" role="img" aria-label="Stage ${i + 1}, ${s.nm}: ${s.sub}">${pics[i]}</svg>
+    <div style="display:flex;flex-direction:column;gap:16px"><span class="eyebrow o">Stage ${i + 1}</span><h3>Your AI ${s.nm.toLowerCase()}</h3><p class="lead">${s.line}</p>
+    <p class="alliance"><b>The alliance</b>${s.alliance}</p>
+    <div class="cols"><div><h4>What you build</h4><ul>${s.build.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h4>What you practice</h4><ul>${s.learn.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
+    <p class="leave">${s.leave}</p>
+    <p class="forcoach"><b>For coaches:</b> ${s.coach}</p>
+    <div class="meta">${s.meta.map(m => `<span class="tag">${m.startsWith(PH) ? `<span class="ph">${m.slice(PH.length)}</span>` : m}</span>`).join('')}</div>
+    <div class="btns"><a class="btn${i ? ' green' : ''}" href="${s.cta[0]}"${ext ? ' target="_blank" rel="noopener"' : ''}>${s.cta[1]}</a></div></div>`;
+  stPanel.classList.remove('swap'); void stPanel.offsetWidth; stPanel.classList.add('swap');
+};
+stBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showStage(+b.id.slice(2)); });
+stBox.addEventListener('keydown', e => {
+  const btns = [...stBox.querySelectorAll('button')], cur = btns.findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (d) { const n = (cur + d + stages.length) % stages.length; showStage(n); btns[n].focus(); }
+});
+showStage(0);
+
+/* coach style preview (sample styles, made-up practices) */
+const looks = [
+  { name: 'ekcoSYSTEM', by: 'Eric Kohner, ekcoSYSTEM', bg: '#FFFFFF', fg: '#333333', title: '"Bebas Neue", sans-serif', titleColor: '#E76E3C', body: 'Inter, sans-serif', btnBg: '#FFBD59', btnFg: '#073F67', r: '10px' },
+  { name: 'Calm', by: 'Sample: Still Water Coaching', bg: '#EEF3EF', fg: '#2F3B35', title: 'Georgia, "Times New Roman", serif', titleColor: '#3F6B57', body: 'Georgia, serif', btnBg: '#3F6B57', btnFg: '#FFFFFF', r: '28px' },
+  { name: 'Bold', by: 'Sample: North Star Leadership', bg: '#141821', fg: '#F2F2F2', title: '"Work Sans", Arial, sans-serif', titleColor: '#FF5C7A', body: '"Work Sans", Arial, sans-serif', btnBg: '#FF5C7A', btnFg: '#141821', r: '2px' },
+  { name: 'Warm', by: 'Sample: Hearth & Path', bg: '#FBEBDD', fg: '#4A2E22', title: '"Mansalva", cursive', titleColor: '#B4532A', body: 'Inter, sans-serif', btnBg: '#4A2E22', btnFg: '#FBEBDD', r: '999px' }
+];
+const sw = $('#swatches'), card = $('#brandcard');
+const paint = i => {
+  const L = looks[i];
+  sw.innerHTML = looks.map((l, j) => `<button type="button" data-i="${j}" aria-pressed="${j === i}">${l.name}</button>`).join('');
+  Object.assign(card.style, { background: L.bg, color: L.fg, borderRadius: L.r, fontFamily: L.body });
+  Object.assign(card.querySelector('.bc-title').style, { fontFamily: L.title, color: L.titleColor, fontWeight: L.name === 'Bold' ? '700' : '400', textTransform: L.name === 'Bold' ? 'uppercase' : 'none' });
+  Object.assign(card.querySelector('.bc-btn').style, { background: L.btnBg, color: L.btnFg, borderRadius: L.r });
+  card.querySelector('.bc-by').textContent = L.by;
+};
+sw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) paint(+b.dataset.i); });
+paint(0);
+let auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : setInterval(() => paint((+sw.querySelector('[aria-pressed=true]').dataset.i + 1) % looks.length), 3200);
+sw.addEventListener('pointerdown', () => { clearInterval(auto); auto = null; });
+sw.addEventListener('keydown', () => { clearInterval(auto); auto = null; });
+
+/* modules */
+const mods = [
+  { name: 'Calibrate', wk: 'week 1', line: 'Where is your AI helping, and where is it quietly in the way?',
+    items: ['The AI partnership check-up, answered by you and by your AI', 'Your Five Knowledge Centers map: where the AI pulls you into your head', 'What "sounding like yourself" means, in your own words', 'Pick the one real idea you will ship by the end'],
+    leave: 'You leave knowing where you stand.' },
+  { name: 'Choose', wk: 'week 2', line: 'Design the alliance before you design the prompts.',
+    items: ['A coaching alliance for two: what it keeps, when it challenges, when it asks permission', 'Pick the model, memory and plan on purpose, so it stays yours when tools change', 'Name the lines it never crosses', 'Eric and Izzy show a live alliance session'],
+    leave: 'You leave with a written alliance.' },
+  { name: 'Equip', wk: 'week 3', line: 'Give it the knowledge and skills only you can give.',
+    items: ['Feed it the sources you trust and what no website knows about you', 'Teach it one named skill you\'ll use every week', 'The session score: three things that worked, two to improve, a number out of ten', 'Hands-on build with your own AI, in the session'],
+    leave: 'You leave with a familiar that knows you.' },
+  { name: 'Keep pace', wk: 'week 4', line: 'Tools change monthly. Your practice shouldn\'t break.',
+    items: ['A weekly check-in ritual with your AI', 'How to tell when it\'s flattering you, and what to do', 'Show the group your shipped idea', 'Your plan for the next 90 days'],
+    leave: 'You leave with the habit already running.' }
+];
+const tabs = $('#tabs'), panel = $('#panel');
+tabs.innerHTML = mods.map((m, i) =>
+  `<button role="tab" id="t${i}" aria-controls="panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${m.name} <small>${m.wk}</small></button>`).join('');
+const show = i => {
+  const m = mods[i];
+  tabs.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+  panel.setAttribute('aria-labelledby', 't' + i);
+  panel.innerHTML = `<div style="display:flex;flex-direction:column;gap:16px"><h3>${m.name}</h3><p class="lead">${m.line}</p><p class="youleave">${m.leave}</p></div><ul>${m.items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+};
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.id.slice(1)); });
+tabs.addEventListener('keydown', e => {
+  const cur = [...tabs.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (d) { const n = (cur + d + mods.length) % mods.length; show(n); tabs.children[n].focus(); }
+});
+show(0);
+
+/* testimonials: placeholders only */
+$('#voiceList').innerHTML = [1, 2, 3].map(i =>
+  `<figure class="voice rv" style="margin:0;transition-delay:${i * 90}ms"><q><span class="ph">A short, real quote from founding client ${i}.</span></q><figcaption class="who"><span class="av"></span><span><b class="ph">Name</b><br><span class="ph">Role, company</span></span></figcaption></figure>`).join('');
+
+/* seats */
+const total = 8, taken = 3;
+$('#seats').innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < taken ? 'taken' : ''}"></i>`).join('');
+$('#seatsLeft').innerHTML = `<span class="ph">${total - taken}</span>`;
+
+/* schedule with time zones (placeholder dates, set in Eastern time) */
+const groups = [
+  { label: 'Tuesday group', start: '2027-01-19T12:00:00-05:00' },
+  { label: 'Thursday group', start: '2027-01-21T19:00:00-05:00' },
+  { label: 'Early group', start: '2027-01-22T08:00:00-05:00' }
+];
+const zones = [
+  ['Your time', Intl.DateTimeFormat().resolvedOptions().timeZone],
+  ['US Eastern', 'America/New_York'], ['US Pacific', 'America/Los_Angeles'],
+  ['UK', 'Europe/London'], ['Central Europe', 'Europe/Paris'], ['Singapore', 'Asia/Singapore']
+];
+let zi = 0;
+try { zi = +localStorage.getItem('ca-zone') || 0; } catch (e) {}
+const zoneBox = $('#zones'), slotBox = $('#slots');
+const drawSlots = () => {
+  const tz = zones[zi][1];
+  zoneBox.innerHTML = zones.map((z, i) => `<button type="button" data-i="${i}" aria-pressed="${i === zi}">${z[0]}</button>`).join('');
+  slotBox.innerHTML = groups.map((g, i) => {
+    const d = new Date(g.start);
+    const day = d.toLocaleDateString('en-US', { timeZone: tz, weekday: 'long', month: 'short', day: 'numeric' });
+    const t = d.toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    return `<div class="slot rv in"><span class="eyebrow">${g.label}</span><span class="d"><span class="ph">${day}</span></span><span class="t">${t}, then weekly for <span class="ph">4 weeks</span></span><a class="btn navy sm" href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Hold this seat</a></div>`;
+  }).join('');
+};
+zoneBox.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  zi = +b.dataset.i; try { localStorage.setItem('ca-zone', zi); } catch (e) {}
+  drawSlots();
+});
+drawSlots();
+
+/* FAQ */
+const faq = [
+  ['What is a designed alliance?', 'Good coaches start every client relationship by designing it together: how you\'ll work, what each of you needs, what to do when it goes wrong. We do the same with your AI, and then at every scale: your AI team, your organization, and your work with other organizations. Alignment doesn\'t happen by accident. It\'s designed, and then kept.'],
+  ['Which AI do I need?', 'The one you already use. Eric works in ChatGPT; others in the group use Claude or Gemini. The coaching is about the relationship, so it carries across tools.'],
+  ['I\'m not technical. Is that a problem?', 'That\'s who Eric built this for. If you can talk to a person, you can do this.'],
+  ['Is this therapy?', 'No. An AI familiar is not a therapist, not a person and not always right. We say so in every session, and we coach you to keep the people in your life at the center.'],
+  ['What happens to what I share?', 'You decide. Nothing from a session is recorded, published or shown to anyone without your written yes.'],
+  ['Are sessions recorded?', 'For the founding group, yes, and that is what the founding price is for. Recording is announced every session and you can ask for a pause. Nothing from it goes public until you approve that exact piece in writing, and if you don\'t answer, the answer is no.'],
+  ['What if I don\'t want to appear in anything?', 'Then decline. You keep the founding price either way: it pays for being recorded, not for approving content. You can also appear anonymously, with your face and voice left out.'],
+  ['Will you make an AI copy of my voice?', 'No. The release doesn\'t allow it. That would need a separate written consent, which you\'re free to refuse.'],
+  ['What if I miss a week?', '<span class="ph">Make-up policy to be decided.</span>'],
+  ['Can I get a refund?', '<span class="ph">Refund terms to be decided.</span>'],
+  ['Do I have to do all four stages?', 'No. Most people start with a familiar and stop when it\'s paying off. Leaders who already work with AI every day can start at the team stage.'],
+  ['Do I need to code?', 'No. Every stage has a leader track that works by talking to the AI you already use. People who build with tools like Claude Code or Codex can take a builder track.'],
+  ['I\'m a coach. Can I offer this to my own clients?', 'Yes, that\'s the coaches\' side of the program. You go through the path yourself first, then we adapt the materials and films to your brand and frameworks and you deliver them in your practice. <span class="ph">Licence terms to be set.</span>'],
+  ['Can you run this for my team?', 'Yes. Eric runs private groups for teams and leadership groups. <a href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Book a call</a> to talk it through.']
+];
+$('#faqList').innerHTML = faq.map(f => `<details><summary>${f[0]}</summary><div class="body"><p>${f[1]}</p></div></details>`).join('');
+
+/* notes form (not connected yet) */
+$('#notesForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = $('#nName').value.trim() && /\S+@\S+\.\S+/.test($('#nEmail').value);
+  $('#nMsg').textContent = ok ? 'Thanks. Sign-up isn\'t connected yet in this draft, so nothing was sent.' : 'Add your first name and a valid email.';
+  if (ok) e.target.reset();
+});
+
+/* sticky nav shadow + scroll reveal */
+const nav = $('.nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv, #benefits .wrap > div:first-child, #path .wrap > div:first-child').forEach(el => io.observe(el));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="vendor/soma-feedback/soma-chip-loader.js" data-site="ce-ai-coaching" data-no-google data-chip-base="https://soma-chip.netlify.app/" data-fallback-js="vendor/soma-feedback/soma-feedback.js" data-fallback-css="vendor/soma-feedback/soma-feedback.css" defer></script>
+</body>
+</html>

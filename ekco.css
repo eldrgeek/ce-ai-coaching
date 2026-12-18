@@ -1,0 +1,199 @@
+/* ekcoSYSTEM site kit. Lifted from www.ekcosystem.com (Squarespace) on 2026-10-29:
+   palette from the site's own --accent / --lightAccent / --darkAccent / --black values and computed styles,
+   type from the live page (Bebas Neue, Mansalva, Knewave, Inter, Work Sans).
+   One bright white world by design: no dark theme. Every page sets its own background. */
+:root{
+  /* palette (exact site values) */
+  --white:#FFFFFF;
+  --charcoal:#333333;      /* site "black": body text, footer ground, dark button */
+  --ink:#1D231C;           /* nav links, quote headlines on green */
+  --orange:#E76E3C;        /* site darkAccent: h1, wave bands, hero bands */
+  --green:#8CC63F;         /* site accent: h2, buttons, footer headings */
+  --amber:#FFBD59;         /* site lightAccent: primary button, hand-drawn marks, services hero */
+  --navy:#073F67;          /* text on amber buttons, article buttons, "Leadership Development" in the logo */
+  --cream:#FFF4E5;         /* soft band behind offerings */
+  /* additions (not on the live site; for legibility) */
+  --green-ink:#4F7A1C;     /* green when it must be small text on white (5.1:1) */
+  --orange-ink:#B8481A;    /* orange when it must be small text on white (5.3:1) or cream (4.9:1) */
+  --muted:#5E5E5E;         /* captions, fine print (6.5:1 on white) */
+  --line:#E7DCCB;          /* hairlines on white or cream */
+
+  --display:"Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
+  --hand:"Mansalva", "Caveat", "Comic Sans MS", cursive;
+  --bold-hand:"Knewave", "Permanent Marker", "Comic Sans MS", cursive;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui:"Work Sans", "Inter", system-ui, sans-serif;
+
+  --radius:10px;           /* every button and field on the site */
+  --wrap:1200px;
+  --gutter:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--white);color:var(--charcoal);font-family:var(--body);font-size:17px;line-height:1.5}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+
+/* ---------- type ---------- */
+h1,h2,h3,.display{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1,.h1{font-size:clamp(56px,9vw,118px);line-height:.95;color:var(--orange)}
+h2,.h2{font-size:clamp(44px,6.6vw,84px);line-height:1;color:var(--green)}
+h3,.h3{font-size:clamp(28px,3vw,36px);line-height:1;color:var(--charcoal);letter-spacing:-.01em}
+.o{color:var(--orange)} .g{color:var(--green)} .a{color:var(--amber)} .w{color:var(--white)} .k{color:var(--charcoal)}
+.hand{font-family:var(--hand);font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.02em;color:var(--charcoal);margin:0}
+.boldhand{font-family:var(--bold-hand);font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.02em;color:var(--charcoal);margin:0}
+.eyebrow{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--charcoal);margin:0}
+.eyebrow.o{color:var(--orange-ink)} .eyebrow.w{color:var(--white)}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:60ch}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+.small{font-size:13px;line-height:1.5}
+.fine{font-size:13px;color:var(--muted)}
+
+/* ---------- layout ---------- */
+.band{position:relative;padding-left:var(--gutter);padding-right:var(--gutter-r);padding-block:88px}
+.band.tight{padding-block:56px}
+.band.cream{background:var(--cream)}
+.band.amber{background:var(--amber)}
+.band.orange{background:var(--orange);color:var(--white)}
+.band.green{background:var(--green);color:var(--ink)}
+.band.orange h1,.band.orange h2,.band.orange .hand,.band.orange .boldhand{color:var(--white)}
+.wrap{position:relative;max-width:var(--wrap);margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.wrap.narrow{max-width:820px}
+.center{align-items:center;text-align:center}
+.center .lead,.center .prose{margin-inline:auto}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:start}
+.split > *{min-width:0;display:flex;flex-direction:column;gap:20px}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:40px}.band{padding-block:64px}}
+
+/* section edges: the site's wave and chevron cuts */
+.edge{display:block;width:100%;height:clamp(36px,5vw,72px)}
+.edge path{fill:var(--edge,var(--orange))}
+.edge.flip{transform:scaleY(-1)}
+
+/* ---------- nav ---------- */
+.nav{padding:24px var(--gutter-r) 24px var(--gutter)}
+.nav .wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.nav .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav .brand img{height:72px;width:auto}
+.nav .brand .plus{font-family:var(--hand);font-size:22px;color:var(--navy);line-height:1.1;max-width:13ch}
+.nav.on-orange .brand .plus{color:var(--white)}
+.nav ul{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{font-family:var(--ui);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent}
+.nav ul a[aria-current="page"],.nav ul a:hover{border-bottom-color:currentColor}
+.band.orange .nav ul a,.nav.on-orange ul a{color:var(--white)}
+.nav ul a.btn{font-family:var(--ui);font-size:14px;letter-spacing:.06em;color:var(--navy);border-bottom:0;padding:0 26px}
+.nav ul a.btn.green{color:var(--charcoal)} .nav ul a.btn.dark,.nav ul a.btn.navy{color:var(--white)}
+@media (max-width:640px){.nav .brand img{height:56px}.nav ul{gap:14px}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border:0;border-radius:var(--radius);background:var(--amber);color:var(--navy);font-family:var(--ui);font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s ease, filter .15s ease}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.green{background:var(--green);color:var(--charcoal)}
+.btn.navy{background:var(--navy);color:var(--white)}
+.btn.dark{background:var(--charcoal);color:var(--white)}
+.btn.ghost{background:transparent;color:var(--green-ink);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.lg{min-height:64px;padding:0 40px;font-family:var(--body);font-size:17px;letter-spacing:.02em}
+.btn.sm{min-height:40px;padding:0 18px;font-size:12px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.center .btns{justify-content:center}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* ---------- hand-drawn marks (always amber, never more than two per view) ---------- */
+.circled{position:relative;display:inline-block;padding:0 .08em;white-space:nowrap}
+.circled svg{position:absolute;left:-10%;top:-14%;width:120%;height:128%;overflow:visible;pointer-events:none}
+.mark{fill:none;stroke:var(--amber);stroke-linecap:round;stroke-linejoin:round}
+.mark.dark{stroke:var(--charcoal)}
+.swoosh{position:relative;display:inline-block;white-space:nowrap}
+.swoosh svg{position:absolute;left:-3%;bottom:-.16em;width:106%;height:.32em;overflow:visible;pointer-events:none}
+.burst{position:absolute;width:clamp(56px,7vw,96px);pointer-events:none}
+.arrow{position:absolute;width:clamp(80px,10vw,150px);pointer-events:none}
+@media (max-width:900px){.burst.hide-sm,.arrow.hide-sm{display:none}}
+@media (prefers-reduced-motion:no-preference){.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.1s .3s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+
+/* ---------- hand-lettered list ("We provide:") ---------- */
+.handlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.handlist li{font-family:var(--hand);font-size:clamp(24px,2.6vw,32px);line-height:1.2;color:var(--charcoal);padding-left:1.1em;position:relative}
+.handlist li::before{content:"•";position:absolute;left:.2em}
+
+/* ---------- testimonial band ---------- */
+.quote{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:center}
+.quote img{width:240px;height:240px;border-radius:50%;object-fit:cover}
+.quote .who{font-size:17px}
+.quote blockquote{margin:0;display:flex;flex-direction:column;gap:20px}
+.quote q{font-family:var(--display);font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.02em;quotes:"\201C" "\201D";text-wrap:balance}
+.band.orange .quote q{color:var(--white)}
+.band.green .quote q{color:var(--ink)}
+@media (max-width:760px){.quote{grid-template-columns:1fr;gap:28px}.quote img{width:160px;height:160px}}
+
+/* ---------- cards (Notes from the field) ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .pic{aspect-ratio:1;max-width:100%;background:var(--cream);overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:26px}
+.card p{font-size:14px;line-height:1.5}
+.card .btn{align-self:flex-start;margin-top:auto}
+
+/* ---------- accordion (services) ---------- */
+.accordion{border-top:1.5px solid var(--charcoal)}
+.accordion details{border-bottom:1.5px solid var(--charcoal)}
+.accordion summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:var(--hand);font-size:clamp(26px,2.8vw,34px);line-height:1.15;color:var(--charcoal)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"+";font-family:var(--body);font-weight:300;font-size:28px}
+.accordion details[open] summary::after{content:"\2013"}
+.accordion .body{padding:0 0 24px;display:flex;flex-direction:column;gap:12px;font-size:15px;max-width:58ch}
+
+/* ---------- inline section links (services hero) ---------- */
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;list-style:none;margin:0;padding:0;font-size:15px;text-transform:uppercase}
+.dots li{display:flex;align-items:center;gap:14px}
+.dots li+li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.dots li:nth-child(odd)+li::before{background:var(--green)}
+.dots a{text-underline-offset:3px}
+
+/* ---------- doors / price tiers (addition for the AI offer) ---------- */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.door{background:var(--white);border:1.5px solid var(--charcoal);border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.door .price{font-family:var(--display);font-size:64px;line-height:.9;color:var(--orange)}
+.door .price small{display:block;margin-top:8px;font-family:var(--ui);font-size:13px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.door h3{font-size:32px}
+.door ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.door .btn{margin-top:auto;align-self:flex-start}
+.door.feature{background:var(--cream);border-color:var(--orange);box-shadow:8px 8px 0 var(--amber)}
+.doors .door.feature{grid-column:1/-1;background:var(--white)}
+.doors .door.feature ul{flex-direction:row;flex-wrap:wrap;gap:6px 28px}
+.tag{display:inline-block;align-self:flex-start;font-family:var(--ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--green);color:var(--charcoal)}
+.tag.amber{background:var(--amber);color:var(--navy)}
+
+/* ---------- steps ("Our process") ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;flex-direction:column;gap:10px;counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:72px;line-height:.85;color:var(--amber)}
+.steps h3{font-size:30px}
+
+/* ---------- forms ---------- */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-family:var(--ui);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--charcoal)}
+.field input,.field textarea,.field select{font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--charcoal);border-radius:var(--radius);background:var(--white);color:var(--charcoal)}
+.field textarea{min-height:120px;resize:vertical}
+
+/* ---------- draft banner (review builds only) ---------- */
+.draftbar{background:var(--navy);color:var(--white);font-family:var(--ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px var(--gutter-r) 8px var(--gutter)}
+.draftbar a{color:var(--amber)}
+
+/* ---------- footer ---------- */
+.foot{background:var(--charcoal);color:var(--white);padding:64px var(--gutter-r) 40px var(--gutter)}
+.foot .wrap{gap:40px}
+.foot .logo{height:84px;width:auto;margin:0 auto}
+.foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+.foot h4{font-family:var(--hand);font-weight:400;font-size:34px;line-height:1.1;color:var(--green);margin:0 0 10px}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.foot a{font-family:var(--ui);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot a.btn{color:var(--navy);text-decoration:none}
+.foot .copy{font-family:var(--hand);font-size:30px;color:var(--green)}
