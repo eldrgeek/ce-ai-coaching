@@ -6,7 +6,7 @@
     "@CE"
   ],
   "trusted": [
-    "Eric"
+    "sha256:722fc99da1adb1928a625f9206a872d97d3331b7a90c4fd05c6ea96029254a67"
   ],
   "endpoint": "https://vps.mike-wolf.com/jared/page",
   "tokenEnv": "SOMA_ROOMS_PAGE_TOKEN_CE",
