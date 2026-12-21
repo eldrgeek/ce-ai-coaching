@@ -1,0 +1,14 @@
+{
+  "name": "ai-coaching",
+  "title": "Coaching in the Age of AI",
+  "url": "https://vps.mike-wolf.com/jared/page?name=ai-coaching",
+  "projects": [
+    "@CE"
+  ],
+  "trusted": [
+    "Eric"
+  ],
+  "endpoint": "https://vps.mike-wolf.com/jared/page",
+  "tokenEnv": "SOMA_ROOMS_PAGE_TOKEN_CE",
+  "assetBase": "https://ce-ai-coaching.pages.mike-wolf.com/"
+}
