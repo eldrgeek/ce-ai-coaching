@@ -64,6 +64,11 @@ body.clean .ph{background:none;outline:0;padding:0}
 
 /* coach */
 .coach img.pic{border-radius:var(--radius);width:100%;max-width:460px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:48px}
+.team .member{background:rgba(255,255,255,.12);border-radius:var(--radius);padding:22px;display:flex;gap:18px;align-items:flex-start}
+.team .member img,.team .member .ph{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;background:rgba(255,255,255,.25);display:grid;place-items:center;font:600 13px system-ui,sans-serif;text-align:center}
+.team .member h3{margin:0 0 4px}
+.team .member .role{margin:0 0 8px;opacity:.85;font-size:.95em}
 .creds{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .creds img{height:56px;width:auto}
 .familiar{background:var(--cream);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
@@ -363,6 +368,24 @@ body.clean .ph{background:none;outline:0;padding:0}
         <div class="creds" style="background:var(--white);border-radius:var(--radius);padding:14px 18px;align-self:flex-start">
           <img src="img/cred-mcc.png" alt="ICF Master Certified Coach">
           <img src="img/cred-cti.png" alt="Co-Active Training Institute, Senior Facilitator and Associate Partner">
+        </div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="member rv">
+        <div class="ph">Photo coming</div>
+        <div>
+          <h3>Mike Wolf</h3>
+          <p class="role">Role to come</p>
+          <p>Bio to come.</p>
+        </div>
+      </div>
+      <div class="member rv">
+        <div class="ph">Photo coming</div>
+        <div>
+          <h3>Mianta McKnight</h3>
+          <p class="role">Role to come</p>
+          <p>Bio to come.</p>
         </div>
       </div>
     </div>
