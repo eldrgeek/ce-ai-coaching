@@ -398,29 +398,21 @@ body.clean .ph{background:none;outline:0;padding:0}
 <section class="band cream" id="faq">
   <div class="wrap narrow">
     <h2 class="rv">Questions</h2>
-    <div class="accordion" id="faqList"></div>
+    <div class="accordion" id="faqList">
+      <details><summary>What is a designed alliance?</summary><div class="body"><p>Good coaches start every client relationship by designing it together: how you'll work, what each of you needs, and what to do when it goes wrong. We do the same with your AI. Alignment doesn't happen by accident. It's designed, and then kept.</p></div></details>
+      <details><summary>Which AI do I need?</summary><div class="body"><p>The one you already use. Eric works in ChatGPT; Claude, Gemini and others work too. The coaching is about the relationship, so it carries across tools.</p></div></details>
+      <details><summary>I'm not technical. Is that a problem?</summary><div class="body"><p>No. That's who Eric built this for. If you can talk to a person, you can do this.</p></div></details>
+      <details><summary>Is this therapy?</summary><div class="body"><p>No. An AI familiar is not a therapist, not a person and not always right. We say so in every session, and we coach you to keep the people in your life at the center.</p></div></details>
+      <details><summary>What happens to what I share?</summary><div class="body"><p>You decide. Nothing from a session is recorded, published or shown to anyone without your written yes.</p></div></details>
+      <details><summary>What happens in the free conversation?</summary><div class="body"><p>Thirty minutes with Eric focusing on you, your work and how you use AI today. You'll leave with a clearer picture of the relationship you want, whether or not you go further.</p></div></details>
+    </div>
   </div>
 </section>
 
 <!-- CLOSE -->
 <svg class="edge" style="--edge:var(--orange)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 240 0, 480 0, 720 30 C 960 60, 1200 60, 1440 20 L1440 70 Z"/></svg>
 <section class="band orange">
-  <img class="burst hide-sm float" src="img/burst-left.png" alt="" style="position:absolute;left:5%;top:30px;width:120px">
-  <div class="wrap center rv">
-    <h2>You already have a relationship with AI.</h2>
-    <p class="boldhand" style="color:var(--white)">Let's design it.</p>
-    <div class="btns"><a class="btn lg dark" href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Schedule a free 30-minute conversation</a></div>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <img class="logo" src="img/ekco-logo.webp" alt="ekcoSYSTEM Leadership Development" width="750" height="287">
-    <div class="cols">
-      <div><h4>Get started</h4><p class="small">Book a free 30-minute conversation with Eric.</p><p style="margin-top:16px"><a class="btn sm" href="https://calendly.com/eric-kohner/connect" target="_blank" rel="noopener">Free conversation</a></p></div>
-      <div><h4>This page</h4><ul><li><a href="#steps">How it works</a></li><li><a href="#why">Why it matters</a></li><li><a href="#expect">What to expect</a></li><li><a href="#coach">Your coach</a></li><li><a href="#faq">Questions</a></li></ul></div>
-      <div><h4>ekcoSYSTEM</h4><ul><li><a href="https://www.ekcosystem.com/services" target="_blank" rel="noopener">Executive coaching</a></li><li><a href="https://www.ekcosystem.com/about" target="_blank" rel="noopener">About ekcoSYSTEM</a></li></ul></div>
+  <img class="burst hide-sm float" src="img/burst-left.png" stem.com/services" target="_blank" rel="noopener">Executive coaching</a></li><li><a href="https://www.ekcosystem.com/about" target="_blank" rel="noopener">About ekcoSYSTEM</a></li></ul></div>
     </div>
     <p class="copy">&copy; 2026 Eric Kohner. ICF and Co-Active® marks belong to their owners.</p>
   </div>
@@ -429,15 +421,6 @@ body.clean .ph{background:none;outline:0;padding:0}
 <script>
 {
 const $ = s => document.querySelector(s);
-const faq = [
-  ['What is a designed alliance?', 'Good coaches start every client relationship by designing it together: how you\'ll work, what each of you needs, and what to do when it goes wrong. We do the same with your AI. Alignment doesn\'t happen by accident. It\'s designed, and then kept.'],
-  ['Which AI do I need?', 'The one you already use. Eric works in ChatGPT; Claude, Gemini and others work too. The coaching is about the relationship, so it carries across tools.'],
-  ['I\'m not technical. Is that a problem?', 'No. That\'s who Eric built this for. If you can talk to a person, you can do this.'],
-  ['Is this therapy?', 'No. An AI familiar is not a therapist, not a person and not always right. We say so in every session, and we coach you to keep the people in your life at the center.'],
-  ['What happens to what I share?', 'You decide. Nothing from a session is recorded, published or shown to anyone without your written yes.'],
-  ['What happens in the free conversation?', 'Thirty minutes with Eric about you, your work and how you use AI today. You\'ll leave with a clearer picture of the relationship you want, whether or not you go further.']
-];
-$('#faqList').innerHTML = faq.map(f => `<details><summary>${f[0]}</summary><div class="body"><p>${f[1]}</p></div></details>`).join('');
 const nav = $('.nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .15 });
