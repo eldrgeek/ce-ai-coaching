@@ -64,12 +64,15 @@ body.clean .ph{background:none;outline:0;padding:0}
 
 /* coach */
 .coach img.pic{border-radius:var(--radius);width:100%;max-width:460px}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:48px}
-.team .member{background:rgba(255,255,255,.12);border-radius:var(--radius);padding:22px;display:flex;gap:18px;align-items:flex-start}
-.team .member img,.team .member .ph{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;background:rgba(255,255,255,.25);display:grid;place-items:center;font:600 13px system-ui,sans-serif;text-align:center}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;align-items:stretch}
+.team .member{background:rgba(255,255,255,.12);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+.team .member>img,.team .member .ph{width:100%;aspect-ratio:3/4;height:auto;border-radius:var(--radius);object-fit:cover;object-position:center top;background:rgba(255,255,255,.25);display:grid;place-items:center;font:600 14px system-ui,sans-serif;margin-bottom:16px}
 .team .member h3{margin:0 0 4px}
-.team .member .role{margin:0 0 8px;opacity:.85;font-size:.95em}
-@media (max-width:560px){.team .member{flex-direction:column;align-items:center;text-align:center}}
+.team .member .role{margin:0 0 10px;opacity:.85;font-size:.95em}
+.team .member .role+p~p{margin-top:.7em}
+.team .member .creds{gap:14px;flex-wrap:nowrap;justify-content:center;margin-top:16px}
+.team .member .creds img{height:46px;width:auto;max-width:45%;object-fit:contain}
+@media (max-width:900px){.team{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
 .creds{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .creds img{height:56px;width:auto}
 .familiar{background:var(--cream);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
@@ -356,40 +359,34 @@ body.clean .ph{background:none;outline:0;padding:0}
 <svg class="edge" style="--edge:var(--orange)" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 40 C 240 0, 480 0, 720 30 C 960 60, 1200 60, 1440 20 L1440 70 Z"/></svg>
 <section class="band orange" id="coach">
   <div class="wrap">
-    <div class="split coach">
-      <div class="rv">
-        <img class="pic" src="img/eric-team.jpg" alt="Eric Kohner, executive coach" width="525" height="700" loading="lazy">
-      </div>
-      <div class="rv">
-        <p class="eyebrow w">Meet your team</p>
-        <h2>You are the instrument</h2>
+    <p class="eyebrow w rv">Meet your team</p>
+    <h2 class="rv">You are the instrument</h2>
+    <div class="team">
+      <div class="member rv">
+        <img src="img/eric-team.jpg" alt="Eric Kohner, executive coach" width="525" height="700" loading="lazy">
+        <h3>Eric Kohner</h3>
+        <p class="role">Executive coach, MCC</p>
         <p>Before he was an executive coach, Eric Kohner was an actor. The theater taught him something that has shaped more than 30 years of work with leaders: people experience who you are long before they evaluate what you know.</p>
         <p>He is an ICF Master Certified Coach, was an early leader in the Co-Active® movement, founded ekcoSYSTEM, and has worked with Capgemini, the U.S. Navy, Sony Music Entertainment and ING.</p>
         <p>Every AI course he tried was too technical. So he started talking to his AI the way he talks to people. That conversation became Izzy, the partner he now works with every day.</p>
-        <div class="creds" style="background:var(--white);border-radius:var(--radius);padding:14px 18px;align-self:flex-start">
+        <div class="creds" style="background:var(--white);border-radius:var(--radius);padding:12px 14px">
           <img src="img/cred-mcc.png" alt="ICF Master Certified Coach">
           <img src="img/cred-cti.png" alt="Co-Active Training Institute, Senior Facilitator and Associate Partner">
         </div>
       </div>
-    </div>
-    <div class="team">
       <div class="member rv">
         <img src="img/mike.jpg" alt="Mike Wolf" width="480" height="480" loading="lazy">
-        <div>
-          <h3>Mike Wolf</h3>
-          <p class="role">Role to come</p>
-          <p>Bio to come.</p>
-        </div>
+        <h3>Mike Wolf</h3>
+        <p class="role">Role to come</p>
+        <p>Bio to come.</p>
       </div>
       <div class="member rv">
         <div class="ph">Photo coming</div>
-        <div>
-          <h3>Mianta McKnight</h3>
-          <p class="role">Integrator</p>
-          <p>Mianta McKnight is a curiosity-driven creative visionary architect, entrepreneur, technologist, and coach working at the intersection of human development, technology, and social innovation.</p>
-          <p>With a background in nonprofit leadership, workforce development, software development, and Co-Active coaching, she brings a multidisciplinary perspective to problem-solving and human-AI collaboration.</p>
-          <p>As an Integrator, Mianta connects people, ideas, and technology to transform possibilities into purposeful action. She believes the future of work is not simply something we prepare for, but something we actively co-create.</p>
-        </div>
+        <h3>Mianta McKnight</h3>
+        <p class="role">Integrator</p>
+        <p>Mianta McKnight is a curiosity-driven creative visionary architect, entrepreneur, technologist, and coach working at the intersection of human development, technology, and social innovation.</p>
+        <p>With a background in nonprofit leadership, workforce development, software development, and Co-Active coaching, she brings a multidisciplinary perspective to problem-solving and human-AI collaboration.</p>
+        <p>As an Integrator, Mianta connects people, ideas, and technology to transform possibilities into purposeful action. She believes the future of work is not simply something we prepare for, but something we actively co-create.</p>
       </div>
     </div>
   </div>
